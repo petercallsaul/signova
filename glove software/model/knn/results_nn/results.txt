@@ -1,0 +1,56 @@
+Signova model results, 2026-12-28 12:20, dataset dataset.csv
+420 samples: 21 classes (with REST), wearers A, B, rounds 1-10
+The network was also trained on 2300 samples of another glove (starter_dataset.csv); they are never tested
+They were kept because this glove's own tests were at least as good with them (decided without rounds [9, 10])
+Model: network 8 -> 32 -> 16 -> 21, together with the 3-NN (70% network, 30% votes)
+Silent when the score is under 50% or the nearest sample is farther than 1.5 x the typical gap between signs. Silent counts as wrong. REST is left out of the accuracy.
+
+1. Hold-out test, trained without rounds [9, 10]: 14/80 = 17.5% (95% range 10.7 to 27.3), wrong words: 3, silent: 63
+   Cross-entropy loss after 30 passes: 1.633 on the training samples, 2.316 on the held-out samples
+2. Known wearers, every round tested once: 72/400 = 18.0% (95% range 14.5 to 22.1), wrong words: 17, silent: 311
+   REST kept silent 18/20
+3. New wearer, trained without that person: 13/400 = 3.2% (95% range 1.9 to 5.5), wrong words: 25, silent: 362
+   wearer A: 3/200 = 1.5% (95% range 0.5 to 4.3)
+   wearer B: 10/200 = 5.0% (95% range 2.7 to 9.0)
+
+Accuracy of each sign (test 2):
+   DOCTOR           12/20   60.0%   instead: silent x7, FINISH x1
+   HELLO            11/20   55.0%   instead: silent x8, SICK x1
+   WATER            10/20   50.0%   instead: silent x10
+   PLEASE            8/20   40.0%   instead: silent x12
+   BATHROOM          5/20   25.0%   instead: silent x14, NO x1
+   HELP              5/20   25.0%   instead: silent x15
+   SICK              4/20   20.0%   instead: silent x15, WATER x1
+   CALL              3/20   15.0%   instead: silent x15, BATHROOM x1, HELLO x1
+   I-LOVE-YOU        3/20   15.0%   instead: silent x17
+   ME                3/20   15.0%   instead: silent x16, HELP x1
+   YES               3/20   15.0%   instead: silent x17
+   FINISH            2/20   10.0%   instead: silent x17, DOCTOR x1
+   SORRY             1/20    5.0%   instead: silent x17, YES x2
+   THANK-YOU         1/20    5.0%   instead: silent x19
+   WHERE             1/20    5.0%   instead: silent x19
+   EAT               0/20    0.0%   instead: silent x19, WATER x1
+   FRIEND            0/20    0.0%   instead: silent x20
+   NO                0/20    0.0%   instead: silent x16, WHERE x3, I-LOVE-YOU x1
+   SEE               0/20    0.0%   instead: silent x19, BATHROOM x1
+   WANT              0/20    0.0%   instead: silent x19, WHERE x1
+
+Which model is best? (same tests, always giving an answer)   known wearers   new wearer
+   3-NN alone                                                  44.2%         6.5%
+   network alone, hidden layers 16                             31.5%        13.0%
+   network alone, hidden layers 32-32-16                       42.0%        14.0%
+   network alone, hidden layers 32-16                          38.5%        13.5%
+   this model without the extra samples                        46.8%        11.0%
+   network 32-16 and 3-NN together (this model)                46.8%        12.5%
+
+When to stay silent (right / wrong word / silent, in %):   known wearers          new wearer
+   never silent                                           46.8 / 50.8 /  2.5    12.5 / 85.2 /  2.2
+   --min-score 0.5 --limit 2.0                            18.2 /  5.0 / 76.8     3.8 / 10.0 / 86.2
+   --min-score 0.5 --limit 1.5                            18.0 /  4.2 / 77.8     3.2 /  6.2 / 90.5
+   --min-score 0.5 --limit 1.0                            12.8 /  3.2 / 84.0     2.5 /  1.5 / 96.0
+   --min-score 0.6 --limit 1.5                            12.0 /  1.2 / 86.8     2.2 /  3.2 / 94.5
+   --min-score 0.7 --limit 1.5                             7.0 /  0.8 / 92.2     1.8 /  0.2 / 98.0
+
+pictures: confusion_matrix.png, per_sign_accuracy.png
+model.hex: trained on all 420 samples, 1173 network weights, 18.6 KB of flash. Note: dataset.csv 2026-12-28 12:21 420 samples 21 classes
+Put it on the glove: py install.py model results_nn\model.hex

@@ -1,0 +1,34 @@
+SIGNOVA, team 30302
+Everything made so far. State of 27 December 2026.
+
+Signova documentation.docx
+    Read this first: how the system works, what was tested and how, and what is still to do.
+
+glove software
+    Connect the glove, then double-click START_SIGNOVA.bat. One window installs the
+    program on the glove, checks the sensors, and leads through recording, training and testing.
+
+phone app
+    signova.apk is the new Android app: copy it to the phone and open it there.
+    source is its code. screens.png shows what it looks like.
+
+poster and portfolio
+    Signova_poster_corrected.pptx is the corrected poster: open it in PowerPoint. The PDF shows the same.
+    Its yellow marks are numbers that still have to be measured on the glove.
+    Its orange sentences are true only after the test that they describe.
+    Signova_portfolio_corrected.docx is the corrected portfolio. In Word, open Review and
+    accept or reject each change.
+    poster tools reads the times from your test video and writes all results into the poster.
+    30302_Signova_Poster_FINAL_SUBMIT.pdf and Portfolio 30302.docx are the submitted files, not changed.
+
+first version
+    The files from November, kept as a record. Do not install them: they are made for another chip.
+
+NOT IN THIS FOLDER, ON PURPOSE
+    The key that signs the phone app. Whoever has it can make a false update of the app.
+    It stays in the project's own files on claude.ai (signova_app, signing_key_PRIVATE).
+    Your Adafruit IO key is not here either. Type it only in the app's settings.
+
+BEFORE YOU SHOW A NUMBER
+    There is no accuracy measured on the Signova glove yet. The accuracies in the documentation
+    come from a public dataset recorded with another glove. Do not show them as Signova's.

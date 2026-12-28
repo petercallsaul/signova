@@ -1,0 +1,27 @@
+# Build toolchain, cloned third-party ST repos, and object outputs (~711 MB)
+firmware_f401_build/toolchain/
+firmware_f401_build/libs/
+firmware_f401_build/out/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Third-party raw dataset CSVs (see model/starter/README.md: do not republish)
+glove software/model/starter/public_glove.csv
+glove software/model/public_test/public_glove_7signs.csv
+
+# Secrets / signing keys / local env (never commit)
+.env
+.env.*
+*.jks
+*.keystore
+key.properties
+*signing_key*
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+desktop.ini
+~$*

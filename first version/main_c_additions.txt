@@ -1,0 +1,29 @@
+Add these lines to the USER CODE sections that STM32CubeIDE generates in Core/Src/main.c
+(code outside USER CODE blocks is erased when CubeMX regenerates).
+
+/* USER CODE BEGIN Includes */
+#include "signova.h"
+/* USER CODE END Includes */
+
+/* USER CODE BEGIN 2 */          (after all MX_..._Init() calls)
+HAL_TIM_Base_Start_IT(&htim2);
+Signova_Init();
+/* USER CODE END 2 */
+
+/* USER CODE BEGIN 3 */          (inside while (1))
+Signova_Loop();
+/* USER CODE END 3 */
+
+/* USER CODE BEGIN 4 */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  if (htim->Instance == TIM2) Signova_Tick50Hz();
+}
+/* USER CODE END 4 */
+
+TIM2 for 50 Hz with a 100 MHz timer clock: Prescaler = 9999, Counter Period = 199, NVIC interrupt ON.
+ADC1: Scan ON, Continuous ON, DMA Continuous Requests ON, DMA mode Circular, 6 ranks in this order:
+      IN1, IN2, IN3, IN6, IN8, IN9, sampling time 480 cycles each.
+For MODE_INFER: right-click the project > Convert to C++, add the Edge Impulse pack, and add
+      SIGNOVA_MODE=2 under Project > Properties > C/C++ Build > Settings > Preprocessor (C and C++).
+      Use -u _printf_float in the linker flags so %.2f works.

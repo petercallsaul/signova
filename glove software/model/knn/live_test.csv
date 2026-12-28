@@ -1,0 +1,4 @@
+time,wearer,try,sign,glove_said,confidence,nearest,decision_us,correct
+2026-12-28 14:28:19,A,1,PLEASE,FINISH,79%,0.222,1131,0
+2026-12-28 14:28:29,A,1,THANK-YOU,unsure,17%,0.190,1171,0
+2026-12-28 14:28:44,A,1,FRIEND,unsure,55%,0.662,1160,0

@@ -1,0 +1,23 @@
+2026-12-28 09:17:05  The glove is ready on COM14. Model: STARTER: public glove + sign sheet, not Signova recordings
+2026-12-28 09:17:11  Readings: 50 per second. Motion sensor: 1.12 g and 6 degrees per second.
+2026-12-28 09:17:43  The glove is ready on COM14. Model: STARTER: public glove + sign sheet, not Signova recordings
+2026-12-28 09:17:49  Readings: 50 per second. Motion sensor: 1.12 g and 3 degrees per second.
+2026-12-28 09:22:38  PROBLEM: not every finger moves its own sensor (thumb sensor 1, index no sensor, middle no sensor, ring no sensor, pinky no sensor). Sensors 1 to 5 are on PA1, PA2, PA3, PA6 and PB0: check their wires, then do this check again.
+2026-12-28 09:22:38  Motion sensor axes to fingertips, thumb, back of the hand: y,-x,z. Sensors of thumb to pinky: 1,2,3,4,5
+2026-12-28 09:22:58  Installed: ..\starter\model.hex
+2026-12-28 09:23:01  The glove answers on COM14. Firmware 5, model: STARTER: public glove + sign sheet, not Signova recordings
+2026-12-28 10:29:40  The glove is ready on COM14. Model: STARTER: public glove + sign sheet, not Signova recordings
+2026-12-28 10:29:40  PROBLEM: Finger sensor 1 (pin PA1): stuck at 0 V, one of its wires has no contact
+2026-12-28 10:29:40  PROBLEM: Finger sensor 2 (pin PA2): stuck at 0 V, one of its wires has no contact
+2026-12-28 10:29:40  PROBLEM: Finger sensor 3 (pin PA3): stuck at 0 V, one of its wires has no contact
+2026-12-28 10:29:40  PROBLEM: Finger sensor 4 (pin PA6): stuck at 0 V, one of its wires has no contact
+2026-12-28 10:29:40  PROBLEM: Finger sensor 5 (pin PB0): stuck at 0 V, one of its wires has no contact
+2026-12-28 10:30:12  PROBLEM: Finger sensor 3 (pin PA3): stuck at 0 V, one of its wires has no contact
+2026-12-28 10:30:22  PROBLEM: Finger sensor 3 (pin PA3): stuck at 0 V, one of its wires has no contact
+2026-12-28 10:30:44  Readings: 50 per second. Motion sensor: 1.11 g and 3 degrees per second.
+2026-12-28 12:21:17  Trained on 210 samples of wearer A, 210 samples of wearer B
+2026-12-28 12:21:29  Installed: results_nn\model.hex
+2026-12-28 12:21:32  The glove answers on COM14. Firmware 5, model: dataset.csv 2026-12-28 12:21 420 samples 21 classes
+2026-12-28 14:29:38  The glove is ready on COM14. Model: dataset.csv 2026-12-28 12:21 420 samples 21 classes
+2026-12-28 14:29:44  Readings: 50 per second. Motion sensor: 1.12 g and 6 degrees per second.
+2026-12-28 14:33:27  Motion sensor axes to fingertips, thumb, back of the hand: y,-x,z. Sensors of thumb to pinky: 1,2,3,4,5

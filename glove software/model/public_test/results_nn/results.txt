@@ -1,0 +1,62 @@
+Signova model results, 2026-12-27 17:18, dataset public_glove_7signs.csv
+1750 samples: 7 classes (without REST), wearers PUBLIC01, PUBLIC02, PUBLIC03, PUBLIC04, PUBLIC05, PUBLIC06, PUBLIC07, PUBLIC08, PUBLIC09, PUBLIC10, PUBLIC11, PUBLIC12, PUBLIC13, PUBLIC14, PUBLIC15, PUBLIC16, PUBLIC17, PUBLIC18, PUBLIC19, PUBLIC20, PUBLIC21, PUBLIC22, PUBLIC23, PUBLIC24, PUBLIC25, rounds 1-10
+Model: network 8 -> 32 -> 16 -> 7, together with the 3-NN (70% network, 30% votes)
+Silent when the score is under 50% or the nearest sample is farther than 1.5 x the typical gap between signs. Silent counts as wrong. REST is left out of the accuracy.
+
+1. Hold-out test, trained without rounds [9, 10]: 336/350 = 96.0% (95% range 93.4 to 97.6), wrong words: 12, silent: 2
+   Cross-entropy loss after 30 passes: 0.090 on the training samples, 0.153 on the held-out samples
+2. Known wearers, every round tested once: 1699/1750 = 97.1% (95% range 96.2 to 97.8), wrong words: 35, silent: 16
+3. New wearer, trained without that person: 1632/1750 = 93.3% (95% range 92.0 to 94.3), wrong words: 90, silent: 28
+   wearer PUBLIC01: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC02: 58/70 = 82.9% (95% range 72.4 to 89.9)
+   wearer PUBLIC03: 69/70 = 98.6% (95% range 92.3 to 99.7)
+   wearer PUBLIC04: 47/70 = 67.1% (95% range 55.5 to 77.0)
+   wearer PUBLIC05: 68/70 = 97.1% (95% range 90.2 to 99.2)
+   wearer PUBLIC06: 60/70 = 85.7% (95% range 75.7 to 92.1)
+   wearer PUBLIC07: 63/70 = 90.0% (95% range 80.8 to 95.1)
+   wearer PUBLIC08: 64/70 = 91.4% (95% range 82.5 to 96.0)
+   wearer PUBLIC09: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC10: 68/70 = 97.1% (95% range 90.2 to 99.2)
+   wearer PUBLIC11: 68/70 = 97.1% (95% range 90.2 to 99.2)
+   wearer PUBLIC12: 66/70 = 94.3% (95% range 86.2 to 97.8)
+   wearer PUBLIC13: 60/70 = 85.7% (95% range 75.7 to 92.1)
+   wearer PUBLIC14: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC15: 64/70 = 91.4% (95% range 82.5 to 96.0)
+   wearer PUBLIC16: 68/70 = 97.1% (95% range 90.2 to 99.2)
+   wearer PUBLIC17: 67/70 = 95.7% (95% range 88.1 to 98.5)
+   wearer PUBLIC18: 68/70 = 97.1% (95% range 90.2 to 99.2)
+   wearer PUBLIC19: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC20: 59/70 = 84.3% (95% range 74.0 to 91.0)
+   wearer PUBLIC21: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC22: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC23: 62/70 = 88.6% (95% range 79.0 to 94.1)
+   wearer PUBLIC24: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC25: 63/70 = 90.0% (95% range 80.8 to 95.1)
+
+Accuracy of each sign (test 2):
+   PLEASE          250/250 100.0%
+   NO              249/250  99.6%   instead: silent x1
+   SORRY           248/250  99.2%   instead: YES x1, PLEASE x1
+   ME              244/250  97.6%   instead: silent x4, HELLO x1, YES x1
+   YES             241/250  96.4%   instead: SORRY x6, silent x2, ME x1
+   THANK-YOU       236/250  94.4%   instead: HELLO x12, PLEASE x1, silent x1
+   HELLO           231/250  92.4%   instead: THANK-YOU x9, silent x8, PLEASE x2
+
+Which model is best? (same tests, always giving an answer)   known wearers   new wearer
+   3-NN alone                                                  98.5%        92.1%
+   network alone, hidden layers 16                             95.7%        93.9%
+   network alone, hidden layers 32-32-16                       96.4%        94.4%
+   network alone, hidden layers 32-16                          96.1%        94.3%
+   network 32-16 and 3-NN together (this model)                97.6%        94.0%
+
+When to stay silent (right / wrong word / silent, in %):   known wearers          new wearer
+   never silent                                           97.6 /  2.4 /  0.0    94.0 /  6.0 /  0.0
+   --min-score 0.5 --limit 2.0                            97.1 /  2.0 /  0.9    93.4 /  5.1 /  1.5
+   --min-score 0.5 --limit 1.5                            97.1 /  2.0 /  0.9    93.3 /  5.1 /  1.6
+   --min-score 0.5 --limit 1.0                            97.0 /  2.0 /  1.0    91.4 /  4.8 /  3.8
+   --min-score 0.6 --limit 1.5                            95.9 /  1.3 /  2.8    92.1 /  3.5 /  4.5
+   --min-score 0.7 --limit 1.5                            94.5 /  0.8 /  4.7    90.5 /  2.5 /  7.0
+
+pictures: confusion_matrix.png, per_sign_accuracy.png
+model.hex: trained on all 1750 samples, 935 network weights, 60.3 KB of flash. Note: TEST MODEL from public data, not Signova's glove
+Put it on the glove: py install.py model ../public_test/results_nn/model.hex

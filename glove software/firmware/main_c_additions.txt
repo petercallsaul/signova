@@ -1,0 +1,43 @@
+Add these lines to the USER CODE sections that STM32CubeIDE generates in Core/Src/main.c
+(code outside USER CODE blocks is erased when CubeMX regenerates).
+
+/* USER CODE BEGIN Includes */
+#include "signova.h"
+/* USER CODE END Includes */
+
+/* USER CODE BEGIN 2 */          (after all MX_..._Init() calls)
+HAL_TIM_Base_Start_IT(&htim2);
+Signova_Init();
+/* USER CODE END 2 */
+
+/* USER CODE BEGIN 3 */          (inside while (1))
+Signova_Loop();
+/* USER CODE END 3 */
+
+/* USER CODE BEGIN 4 */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  if (htim->Instance == TIM2) Signova_Tick50Hz();
+}
+/* USER CODE END 4 */
+(If SYS > Timebase Source is a TIMx instead of SysTick, CubeMX already writes this function.
+ Then put only the "if (htim->Instance == TIM2) ..." line in its USER CODE BEGIN Callback 1 block.)
+
+Clock: USB needs exactly 48 MHz. With the 25 MHz crystal and HCLK = 84 MHz (the top speed of the STM32F401):
+      PLL M = 25, N = 336, P = 4, Q = 7; AHB /1, APB1 /2, APB2 /1. The same settings run on an STM32F411.
+TIM2 for 50 Hz with an 84 MHz timer clock: Prescaler = 8399, Counter Period = 199, NVIC interrupt ON.
+      (Prescaler = timer clock / 10 kHz - 1. 9999 is only right for a 100 MHz timer clock.)
+ADC1: Scan ON, Continuous ON, DMA Continuous Requests ON, DMA mode Circular, DMA data width
+      Half Word / Half Word, 6 ranks in this order: IN1, IN2, IN3, IN6, IN8, IN9, 480 cycles each.
+      MX_DMA_Init() must be called before MX_ADC1_Init().
+USB_OTG_FS: Device_Only with VBUS sensing OFF (PA9 is the USART1 TX pin). USB_DEVICE: CDC.
+signova.c does not use printf("%f"), so no extra linker flag is needed.
+
+The normal mode is MODE_NN (the default): it streams the readings for recording and, once a model is installed,
+      also recognises signs. Copy signova.c and knn.c to Core/Src; signova.h, knn.h and model_file.h to Core/Inc.
+      Plain C, no C++ conversion, no extra library. Steps: model/knn/README_KNN.md.
+To choose another mode, add one of these under Project > Properties > C/C++ Build > Settings >
+      MCU GCC Compiler > Preprocessor:
+      SIGNOVA_MODE=1  MODE_COLLECT: only the stream (needed by the Edge Impulse data forwarder).
+      SIGNOVA_MODE=3  MODE_KNN: the 3-NN alone; needs the generated knn_model.h in Core/Inc.
+      SIGNOVA_MODE=2  MODE_INFER: Edge Impulse; convert the project to C++ and add the Edge Impulse pack.

@@ -1,0 +1,68 @@
+Signova 3-NN results, 2026-12-27 17:18, dataset public_glove_7signs.csv
+1750 samples: 7 classes (without REST), wearers PUBLIC01, PUBLIC02, PUBLIC03, PUBLIC04, PUBLIC05, PUBLIC06, PUBLIC07, PUBLIC08, PUBLIC09, PUBLIC10, PUBLIC11, PUBLIC12, PUBLIC13, PUBLIC14, PUBLIC15, PUBLIC16, PUBLIC17, PUBLIC18, PUBLIC19, PUBLIC20, PUBLIC21, PUBLIC22, PUBLIC23, PUBLIC24, PUBLIC25, rounds 1-10
+Features: thumb, index, middle, ring, pinky, pitch, roll (median of 25 readings = 0.5 s while the hand is still)
+k = 3, straight-line distance between 8 numbers: the 5 fingers and the hand's direction (from pitch and roll)
+Accuracy counts 'unsure' as wrong. REST samples are left out of the sign accuracy and reported apart.
+
+1. Hold-out test: trained on rounds [1, 2, 3, 4, 5, 6, 7, 8], tested on rounds [9, 10]
+   signs correct 341/350 = 97.4% (95% range 95.2 to 98.6); unsure 1; REST kept silent 0/0; unsure limit 0.354
+2. Round-by-round cross-validation (10 folds, every sample tested once):
+   signs correct 1720/1750 = 98.3% (95% range 97.6 to 98.8); unsure 1; REST kept silent 0/0
+3. New wearer (trained without this wearer's samples):
+   wearer PUBLIC01: 65/70 = 92.9% (95% range 84.3 to 96.9)
+   wearer PUBLIC02: 59/70 = 84.3% (95% range 74.0 to 91.0)
+   wearer PUBLIC03: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC04: 46/70 = 65.7% (95% range 54.0 to 75.8)
+   wearer PUBLIC05: 66/70 = 94.3% (95% range 86.2 to 97.8)
+   wearer PUBLIC06: 59/70 = 84.3% (95% range 74.0 to 91.0)
+   wearer PUBLIC07: 65/70 = 92.9% (95% range 84.3 to 96.9)
+   wearer PUBLIC08: 62/70 = 88.6% (95% range 79.0 to 94.1)
+   wearer PUBLIC09: 65/70 = 92.9% (95% range 84.3 to 96.9)
+   wearer PUBLIC10: 66/70 = 94.3% (95% range 86.2 to 97.8)
+   wearer PUBLIC11: 68/70 = 97.1% (95% range 90.2 to 99.2)
+   wearer PUBLIC12: 67/70 = 95.7% (95% range 88.1 to 98.5)
+   wearer PUBLIC13: 59/70 = 84.3% (95% range 74.0 to 91.0)
+   wearer PUBLIC14: 69/70 = 98.6% (95% range 92.3 to 99.7)
+   wearer PUBLIC15: 54/70 = 77.1% (95% range 66.0 to 85.4)
+   wearer PUBLIC16: 69/70 = 98.6% (95% range 92.3 to 99.7)
+   wearer PUBLIC17: 60/70 = 85.7% (95% range 75.7 to 92.1)
+   wearer PUBLIC18: 68/70 = 97.1% (95% range 90.2 to 99.2)
+   wearer PUBLIC19: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC20: 59/70 = 84.3% (95% range 74.0 to 91.0)
+   wearer PUBLIC21: 70/70 = 100.0% (95% range 94.8 to 100.0)
+   wearer PUBLIC22: 63/70 = 90.0% (95% range 80.8 to 95.1)
+   wearer PUBLIC23: 54/70 = 77.1% (95% range 66.0 to 85.4)
+   wearer PUBLIC24: 67/70 = 95.7% (95% range 88.1 to 98.5)
+   wearer PUBLIC25: 63/70 = 90.0% (95% range 80.8 to 95.1)
+
+Accuracy of each sign (cross-validation):
+   PLEASE      250/250 100.0%
+   NO          249/250  99.6%   confused with: HELLO x1
+   SORRY       247/250  98.8%   confused with: YES x2, PLEASE x1
+   ME          245/250  98.0%   confused with: HELLO x3, YES x1, unsure x1
+   HELLO       244/250  97.6%   confused with: THANK-YOU x5, PLEASE x1
+   THANK-YOU   243/250  97.2%   confused with: HELLO x7
+   YES         242/250  96.8%   confused with: SORRY x6, HELLO x1, ME x1
+
+Choosing k (cross-validation, sign accuracy):
+   k = 1:  98.9% without the unsure rule,  98.9% with it
+   k = 3:  98.3% without the unsure rule,  98.3% with it
+   k = 5:  98.0% without the unsure rule,  97.9% with it
+   k = 7:  97.8% without the unsure rule,  97.8% with it
+
+Choosing the unsure limit (k = 3): limit = factor x the typical gap between signs
+   factor   cross-validation   new wearer   REST kept silent
+      0.5             95.4%        52.9%   0/0
+      1.0             98.3%        90.5%   0/0
+      1.5             98.3%        92.1%   0/0
+     none             98.3%        92.1%   0/0
+   A lower limit keeps more of the glove silent; it must not silence new wearers' real signs.
+
+Other models on the same folds (no unsure rule):
+   random forest (200 trees)   98.2%
+   SVM (RBF kernel)            97.7%
+
+pictures: confusion_matrix.png, per_sign_accuracy.png
+knn_model.h: all 1750 samples, 7 classes, unsure limit 0.342, 54.7 KB of flash for the samples
+Copy knn_model.h to firmware/Core/Inc and build with SIGNOVA_MODE=3.
+Time per decision on the glove: read it from the KNN lines the glove prints (t=...us).

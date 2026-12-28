@@ -1,0 +1,5 @@
+Starter model: 20 signs + REST from 25 people of a public glove dataset and the ASL Sign Database sheet.
+Nothing here was recorded with Signova, so these numbers say how good the starter is, not how good Signova is.
+
+
+model.hex: 2300 samples, 79.2 KB of flash, sensor axes y,-x,z, finger sensors 1,2,3,4,5
